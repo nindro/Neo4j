@@ -1,0 +1,21 @@
+MATCH (n) DETACH DELETE n;
+
+CREATE (dns:Component {name: "Global DNS Routing"})
+CREATE (cdn:Component {name: "Content Delivery Network"})
+CREATE (waf:Component {name: "Web Application Firewall"})
+CREATE (mobile:Component {name: "Mobile App"})
+CREATE (web:Component {name: "React/Next.js Web Portal"})
+CREATE (admin:Component {name: "Institutional Admin Dashboard"})
+CREATE (iam:Component {name: "Global Auth Service"})
+CREATE (micro:Component {name: "Microservices Grid"})
+CREATE (push:Component {name: "Push/Email/SMS Broker"})
+CREATE (redis:Component {name: "Global Config DB - Redis"})
+CREATE (es:Component {name: "ElasticSearch - Global Search"})
+
+CREATE (dns)-[:DEPENDS_ON]->(cdn)
+CREATE (cdn)-[:DEPENDS_ON]->(waf)
+CREATE (waf)-[:DEPENDS_ON]->(micro)
+CREATE (iam)-[:DEPENDS_ON]->(micro)
+CREATE (micro)-[:DEPENDS_ON]->(redis)
+CREATE (micro)-[:DEPENDS_ON]->(es)
+CREATE (micro)-[:DEPENDS_ON]->(push)
